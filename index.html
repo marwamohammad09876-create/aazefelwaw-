@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>بوابة العصور - أسرار مصر القديمة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    body {
+      margin: 0;
+      background-color: #000;
+      overflow: hidden;
+      font-family: 'Reem Kufi', sans-serif;
+      color: #ff0000;
+      height: 100vh;
+      width: 100vw;
+      position: fixed;
+      touch-action: manipulation;
+    }
+
+    .scene {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+      z-index: 1;
+      padding: 15px;
+    }
+
+    .scene.active {
+      display: flex;
+    }
+
+    /* تأثيرات خفيفة بدلاً من الثقيلة */
+    .glow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(ellipse at center, rgba(255, 0, 0, 0.1), transparent);
+    }
+
+    .sand {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      background: 
+        linear-gradient(90deg, rgba(160, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(160, 0, 0, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.1;
+    }
+
+    /* تأثيرات رعب خفيفة */
+    .floating-eyes {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #f00;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #f00;
+      opacity: 0.3;
+      animation: floatEyes 15s infinite linear;
+      z-index: 2;
+    }
+    
+    @keyframes floatEyes {
+      0% { transform: translate(0, 0) scale(0.8); opacity: 0.2; }
+      25% { transform: translate(20vw, 30vh) scale(1.2); opacity: 0.4; }
+      50% { transform: translate(40vw, 10vh) scale(0.9); opacity: 0.3; }
+      75% { transform: translate(60vw, 40vh) scale(1.1); opacity: 0.5; }
+      100% { transform: translate(80vw, 20vh) scale(0.8); opacity: 0.2; }
+    }
+    
+    .blood-drip {
+      position: absolute;
+      top: -50px;
+      width: 3px;
+      height: 50px;
+      background: linear-gradient(to bottom, transparent, #f00);
+      opacity: 0.6;
+      animation: bloodDripVertical 8s infinite linear;
+      z-index: 2;
+    }
+    
+    @keyframes bloodDripVertical {
+      0% { transform: translateY(0); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+
+    .scroll-container {
+      background: rgba(0, 0, 0, 0.8);
+      border: 2px solid #500;
+      border-radius: 5px;
+      padding: 20px;
+      width: 95%;
+      max-width: 500px;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+      position: relative;
+      z-index: 3;
+      color: #f00;
+      text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin: 10px;
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+    }
+
+    .scroll-container.burnt {
+      background: rgba(0, 0, 0, 0.9);
+      border: 2px solid #300;
+      color: #f00;
+      box-shadow: 0 0 10px #f00;
+    }
+
+    .scroll-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
+      z-index: 1;
+    }
+
+    .scroll-container::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+      z-index: 1;
+    }
+
+    .action-btn {
+      margin-top: 20px;
+      padding: 15px 30px;
+      background: linear-gradient(to bottom, #ff0000, #800000);
+      color: #fff;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      z-index: 3;
+      transition: all 0.3s;
+      font-family: 'Reem Kufi', sans-serif;
+      font-weight: bold;
+      box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .action-btn:hover {
+      background: linear-gradient(to bottom, #ff3333, #990000);
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #f00;
+    }
+
+    .riddle-options div {
+      background: rgba(80, 0, 0, 0.3);
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid #500;
+      color: #f00;
+      font-weight: bold;
+    }
+
+    .riddle-options div:hover {
+      background: rgba(255, 0, 0, 0.3);
+      transform: scale(1.03);
+      box-shadow: 0 0 8px rgba(255, 0, 0, 0.4);
+    }
+
+    .registration-form {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 20px;
+      border-radius: 10px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      color: #f00;
+      width: 95%;
+      max-width: 500px;
+      border: 2px solid #500;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+    }
+
+    .registration-form label {
+      margin-bottom: 15px;
+      text-align: right;
+      display: block;
+      font-weight: bold;
+      text-shadow: 0 0 3px rgba(255, 0, 0, 0.5);
+    }
+
+    .registration-form input,
+    .registration-form textarea {
+      width: 100%;
+      margin-top: 5px;
+      padding: 12px;
+      border-radius: 5px;
+      border: 1px solid #500;
+      background: rgba(30, 0, 0, 0.7);
+      font-family: 'Reem Kufi', sans-serif;
+      color: #f00;
+      font-size: 1.1rem;
+    }
+
+    .registration-form input::placeholder,
+    .registration-form textarea::placeholder {
+      color: #f00;
+      opacity: 0.7;
+    }
+
+    .registration-form textarea {
+      height: 120px;
+      resize: none;
+    }
+
+    .language-switcher {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 1000;
+      display: flex;
+      gap: 5px;
+    }
+
+    .language-switcher button {
+      background: rgba(0, 0, 0, 0.8);
+      border: 1px solid #500;
+      color: #f00;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: 'Reem Kufi', sans-serif;
+      transition: all 0.3s;
+      font-weight: bold;
+    }
+
+    .language-switcher button:hover {
+      background: #f00;
+      color: #000;
+      border-color: #f00;
+    }
+
+    /* تأثيرات الرعب المخففة */
+    .flash {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: white;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .skull {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 8rem;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 99;
+      animation: skullFade 2s forwards;
+      color: #f00;
+      text-shadow: 0 0 10px #f00;
+    }
+
+    @keyframes skullFade {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+      20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); }
+    }
+
+    /* زر تشغيل الصوت */
+    .audio-control {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.8);
+      border: 1px solid #500;
+      color: #f00;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: 'Reem Kufi', sans-serif;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .audio-control:hover {
+      background: #f00;
+      color: #000;
+      border-color: #f00;
+    }
+
+    /* تأثيرات الدم على النصوص */
+    .blood-text {
+      position: relative;
+      display: inline-block;
+      font-size: 1.8rem;
+      font-weight: bold;
+      padding: 10px;
+    }
+
+    .blood-text::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #f00;
+      animation: bloodDrip 3s infinite;
+    }
+
+    @keyframes bloodDrip {
+      0% { transform: translateY(0) scaleX(1); opacity: 1; }
+      50% { transform: translateY(3px) scaleX(0.8); opacity: 0.7; }
+      100% { transform: translateY(6px) scaleX(1); opacity: 0; }
+    }
+
+    /* تأثيرات الوهج للنصوص */
+    .glowing-text {
+      text-shadow: 0 0 5px #f00, 0 0 10px #f00;
+      animation: glowPulse 2s infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      from { text-shadow: 0 0 3px #f00, 0 0 5px #f00; }
+      to { text-shadow: 0 0 8px #f00, 0 0 15px #f00; }
+    }
+    
+    /* تصميم الفيديو للهواتف */
+    .video-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .mobile-video {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: 60vh;
+      border: 2px solid #500;
+      box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+      object-fit: contain;
+    }
+
+    .tomb-effect {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.9) 80%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    
+    /* زر إغلاق الصفحة - كبير وواضح */
+    .close-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 15px 30px;
+      background: #500;
+      color: #f00;
+      border: 2px solid #f00;
+      border-radius: 8px;
+      cursor: pointer;
+      z-index: 1000;
+      font-family: 'Reem Kufi', sans-serif;
+      font-weight: bold;
+      display: none;
+      font-size: 1.3rem;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+      transition: all 0.3s;
+    }
+    
+    .close-btn:hover {
+      background: #f00;
+      color: #000;
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #f00;
+    }
+
+    /* رسالة تحميل الفيديو */
+    .video-loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #f00;
+      font-size: 1.5rem;
+      text-shadow: 0 0 5px #f00;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 20px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    /* تحسينات للهواتف المحمولة */
+    @media (max-width: 768px) {
+      .scroll-container {
+        padding: 15px;
+        font-size: 1rem;
+        width: 95%;
+      }
+      
+      .blood-text {
+        font-size: 1.5rem !important;
+      }
+      
+      .action-btn {
+        padding: 12px 25px !important;
+        font-size: 1rem !important;
+      }
+      
+      .registration-form {
+        padding: 15px;
+      }
+      
+      .registration-form input,
+      .registration-form textarea {
+        font-size: 1rem;
+        padding: 10px;
+      }
+      
+      .mobile-video {
+        max-height: 50vh;
+      }
+      
+      .skull {
+        font-size: 6rem;
+      }
+      
+      .close-btn {
+        padding: 12px 25px;
+        font-size: 1.1rem;
+        bottom: 15px;
+        right: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .blood-text {
+        font-size: 1.3rem !important;
+      }
+      
+      .action-btn {
+        padding: 10px 20px !important;
+        font-size: 0.9rem !important;
+      }
+      
+      .scroll-container {
+        font-size: 0.9rem;
+        padding: 10px;
+      }
+      
+      .mobile-video {
+        max-height: 40vh;
+      }
+      
+      .language-switcher {
+        top: 5px;
+        left: 5px;
+        flex-direction: column;
+      }
+      
+      .language-switcher button {
+        padding: 5px 8px;
+        font-size: 0.8rem;
+      }
+      
+      .audio-control {
+        top: 5px;
+        right: 5px;
+        padding: 5px 8px;
+        font-size: 0.8rem;
+      }
+      
+      .skull {
+        font-size: 4rem;
+      }
+      
+      .close-btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+        bottom: 10px;
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Effects -->
+  <div class="glow"></div>
+  <div class="sand"></div>
+  <div class="tomb-effect"></div>
+  
+  <!-- تأثيرات الرعب -->
+  <div class="flash" id="flash"></div>
+  <div class="skull" id="skull">💀</div>
+  
+  <!-- المؤثرات البصرية الخفيفة -->
+  <div id="floating-effects"></div>
+  <div id="blood-drips"></div>
+  
+  <!-- رسالة تحميل الفيديو -->
+  <div class="video-loading" id="videoLoading">جاري تحميل الفيديو...</div>
+
+  <!-- Language Switcher -->
+  <div class="language-switcher">
+    <button onclick="changeLang('en')">🇬🇧 English</button>
+    <button onclick="changeLang('ar')">🇪🇬 العربية</button>
+    <button onclick="changeLang('es')">🇪🇸 Español</button>
+  </div>
+
+  <!-- زر تشغيل الصوت -->
+  <button class="audio-control" id="audioToggle">🔇 تشغيل الصوت</button>
+
+  <!-- زر الإغلاق - كبير وواضح -->
+  <button class="close-btn" id="closeBtn">❌ قفل الصفحة</button>
+
+  <!-- Audio background -->
+  <audio id="bg-audio" loop>
+    <source src="bg-audio.mp3" type="audio/mpeg">
+  </audio>
+  
+  <!-- مؤثرات صوتية إضافية -->
+  <audio id="door-audio">
+    <source src="door-audio.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="scary-audio">
+    <source src="scary-audio.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="scream-audio">
+    <source src="scream-audio.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="success-audio">
+    <source src="success-audio.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="wind-audio" loop>
+    <source src="wind-audio.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- المشاهد -->
+  <div class="scene active" id="scene0">
+    <div class="scroll-container burnt">
+      <p class="blood-text glowing-text">هل أنت جاهز؟</p>
+      <button class="action-btn" onclick="loadFirstVideo()">نكست</button>
+    </div>
+  </div>
+
+  <div class="scene" id="scene1">
+    <div class="video-container">
+      <!-- الفيديو الأول -->
+      <video class="mobile-video" id="video1" controls playsinline>
+        <source src="video1.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+    </div>
+    <div class="scroll-container" style="display: none;" id="scene1-content">
+      <p class="blood-text glowing-text">مرحبًا بك في بوابة العصور. أنت على وشك تغيير حياتك إلى الأبد وكشف حقائق مرعبة. استعد.</p>
+      <button class="action-btn" onclick="nextScene(2)">استمر</button>
+    </div>
+  </div>
+
+  <div class="scene" id="scene2">
+    <div class="scroll-container">
+      <p class="blood-text glowing-text">البوابة تفتح. تقدم بحذر... بعض المعرفة من الأفضل تركها منسية.</p>
+      <button class="action-btn" onclick="nextScene(3)">تقدم</button>
+    </div>
+  </div>
+
+  <div class="scene" id="scene3">
+    <div class="scroll-container">
+      <p class="blood-text glowing-text">⚠️ لم يكن من المفترض أن تجد هذا.<br>فقط المستحق يمكنه الاستمرار.</p>
+      <button class="action-btn" onclick="nextScene(4)">اقبل المخاطرة</button>
+    </div>
+  </div>
+
+  <div class="scene" id="scene4">
+    <div class="scroll-container">
+      <p class="blood-text glowing-text">الآن ستبدأ المحنة الحقيقية... هل أنت مستعد لمواجهة ما لا يمكن تصوره?</p>
+      <button class="action-btn" onclick="nextScene(5)">▶️ استمر إن كنت تجرؤ...</button>
+    </div>
+  </div>
+
+  <div class="scene" id="scene5">
+    <div class="scroll-container">
+      <p class="blood-text glowing-text">لقد دخلت الآن إلى عالم الأسرار المحرمة... لن تستطيع التراجع بعد الآن</p>
+      <button class="action-btn" onclick="nextScene(6)">ابدأ التحدي</button>
+    </div>
+  </div>
+
+  <div class="scene" id="scene6">
+    <div class="scroll-container">
+      <div id="riddle1">
+        <p class="blood-text glowing-text">ما الذي يختبئ تحت الرمال؟</p>
+        <div class="riddle-options">
+          <div onclick="checkAnswer(1, 'كنز')">كنز</div>
+          <div onclick="checkAnswer(1, 'دم')">دم</div>
+          <div onclick="checkAnswer(1, 'حقيقة')">حقيقة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scene" id="scene7">
+    <div class="scroll-container">
+      <form class="registration-form" id="registrationForm">
+        <label>
+          الاسم الكامل:
+          <input type="text" name="name" placeholder="اكتب اسمك" required id="fullName">
+        </label>
+
+        <label>
+          العمر:
+          <input type="number" name="age" placeholder="اكتب عمرك" required id="age">
+        </label>
+
+        <label>
+          البريد الإلكتروني:
+          <input type="email" name="email" placeholder="اكتب بريدك" required id="email">
+        </label>
+
+        <label>
+          واتساب:
+          <input type="tel" name="whatsapp" placeholder="اكتب رقم واتساب" required id="whatsapp">
+        </label>
+
+        <label>
+          سبب التسجيل:
+          <textarea name="reason" placeholder="لماذا تريد الانضمام إلى المهمة؟" required id="reason"></textarea>
+        </label>
+
+        <button type="submit" class="action-btn">إرسال</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="scene" id="scene8">
+    <div class="scroll-container burnt">
+      <p class="blood-text glowing-text">سوف تتلقي الرد خلال 24 ساعه لاكن جهز نفسك لما هو اتي</p>
+      <button class="action-btn" onclick="loadFinalVideo()">نكست</button>
+    </div>
+  </div>
+
+  <div class="scene" id="scene9">
+    <div class="video-container">
+      <!-- الفيديو الثاني -->
+      <video class="mobile-video" id="video2" controls playsinline>
+        <source src="video2.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+    </div>
+  </div>
+
+  <script>
+    let currentScene = 0;
+    let audioEnabled = false;
+    let isVideoPlaying = false;
+
+    const translations = {
+      en: {
+        scene0: "Are you ready?",
+        scene1: "Welcome to the Portal of Ages. You are about to change your life forever and uncover terrifying truths. Prepare yourself.",
+        scene2: "The gate is opening. Proceed with caution... some knowledge is better left forgotten.",
+        scene3: "⚠️ You weren't supposed to find this.<br>Only the worthy may proceed.",
+        scene4: "Now the real ordeal begins... Are you ready to face the unimaginable?",
+        scene5: "You have now entered the realm of forbidden secrets... You can't turn back anymore",
+        scene6: "Begin the Challenge",
+        scene8: "You will receive a response within 24 hours. But prepare yourself for what is coming",
+        riddle1: "What hides beneath the sands?",
+        riddle1Options: ["Treasure", "Blood", "Truth"],
+        riddle2: "Who guards the gate?",
+        riddle2Options: ["Silence", "Curse", "Light"],
+        riddle3: "What must be broken to begin?",
+        riddle3Options: ["Fear", "Seal", "Mirror"],
+        form: {
+          name: "Full Name",
+          age: "Age",
+          email: "Email",
+          whatsapp: "WhatsApp Number",
+          reason: "Why do you want to join the mission?",
+          submit: "Submit"
+        },
+        audioToggle: "🔇 Enable Sound",
+        next: "Next",
+        closeBtn: "❌ Close Page"
+      },
+      ar: {
+        scene0: "هل أنت جاهز؟",
+        scene1: "مرحبًا بك في بوابة العصور. أنت على وشك تغيير حياتك إلى الأبد وكشف حقائق مرعبة. استعد.",
+        scene2: "البوابة تفتح. تقدم بحذر... بعض المعرفة من الأفضل تركها منسية.",
+        scene3: "⚠️ لم يكن من المفترض أن تجد هذا.<br>فقط المستحق يمكنه الاستمرار.",
+        scene4: "الآن ستبدأ المحنة الحقيقية... هل أنت مستعد لمواجهة ما لا يمكن تصوره؟",
+        scene5: "لقد دخلت الآن إلى عالم الأسرار المحرمة... لن تستطيع التراجع بعد الآن",
+        scene6: "ابدأ التحدي",
+        scene8: "سوف تتلقي الرد خلال 24 ساعه لاكن جهز نفسك لما هو اتي",
+        riddle1: "ما الذي يختبئ تحت الرمال؟",
+        riddle1Options: ["كنز", "دم", "حقيقة"],
+        riddle2: "من يحرس البوابة؟",
+        riddle2Options: ["صمت", "لعنة", "نور"],
+        riddle3: "ما الذي يجب كسره لتبدأ؟",
+        riddle3Options: ["خوف", "ختم", "مرآة"],
+        form: {
+          name: "الاسم الكامل",
+          age: "العمر",
+          email: "البريد الإلكتروني",
+          whatsapp: "رقم الواتساب",
+          reason: "لماذا تريد الانضمام إلى المهمة؟",
+          submit: "إرسال"
+        },
+        audioToggle: "🔇 تشغيل الصوت",
+        next: "نكست",
+        closeBtn: "❌ قفل الصفحة"
+      },
+      es: {
+        scene0: "¿Estás listo?",
+        scene1: "Bienvenido al Portal de las Edades. Estás a punto de cambiar tu vida para siempre y descubrir verdades aterradoras. Prepárate.",
+        scene2: "La puerta se está abriendo. Procede con cautela... algunos conocimientos es mejor dejarlos olvidados.",
+        scene3: "⚠️ No se suponía que encontraras esto.<br>Solo los dignos pueden continuar.",
+        scene4: "Ahora comienza la verdadera prueba... ¿Estás listo para enfrentar lo inimaginable?",
+        scene5: "Ahora has entrado en el reino de los secretos prohibidos... Ya no puedes retroceder",
+        scene6: "Comienza el Desafío",
+        scene8: "Recibirás una respuesta dentro de 24 horas. Pero prepárate para lo que viene",
+        riddle1: "¿Qué se esconde bajo la arena?",
+        riddle1Options: ["Tesoro", "Sangre", "Verdad"],
+        riddle2: "¿Quién guarda la puerta?",
+        riddle2Options: ["Silencio", "Maldición", "Luz"],
+        riddle3: "¿Qué debe romperse para comenzar?",
+        riddle3Options: ["Miedo", "Sello", "Espejo"],
+        form: {
+          name: "Nombre completo",
+          age: "Edad",
+          email: "Correo electrónico",
+          whatsapp: "Número de WhatsApp",
+          reason: "¿Por qué quieres unirte to the mission?",
+          submit: "Enviar"
+        },
+        audioToggle: "🔇 Habilitar sonido",
+        next: "Siguiente",
+        closeBtn: "❌ Cerrar Página"
+      }
+    };
+
+    // ضبط مستوى الصوت للمؤثرات الصوتية
+    function setSoundEffectsVolume(volume) {
+      document.getElementById('door-audio').volume = volume;
+      document.getElementById('scary-audio').volume = volume;
+      document.getElementById('scream-audio').volume = volume;
+      document.getElementById('success-audio').volume = volume;
+      document.getElementById('wind-audio').volume = volume;
+      document.getElementById('bg-audio').volume = volume * 0.5; // صوت الخلفية أقل
+    }
+
+    // إنشاء المؤثرات البصرية الخفيفة
+    function createLightEffects() {
+      // إنشاء عيون طافية
+      const effectsContainer = document.getElementById('floating-effects');
+      for (let i = 0; i < 5; i++) {
+        const eye = document.createElement('div');
+        eye.className = 'floating-eyes';
+        eye.style.left = Math.random() * 90 + 5 + '%';
+        eye.style.top = Math.random() * 90 + 5 + '%';
+        eye.style.animationDelay = Math.random() * 10 + 's';
+        effectsContainer.appendChild(eye);
+      }
+      
+      // إنشاء قطرات دم
+      const bloodContainer = document.getElementById('blood-drips');
+      for (let i = 0; i < 8; i++) {
+        const blood = document.createElement('div');
+        blood.className = 'blood-drip';
+        blood.style.left = Math.random() * 90 + 5 + '%';
+        blood.style.animationDelay = Math.random() * 8 + 's';
+        bloodContainer.appendChild(blood);
+      }
+    }
+    
+    // دالة لتحميل الفيديو الأول
+    function loadFirstVideo() {
+      const video1 = document.getElementById('video1');
+      const loadingMsg = document.getElementById('videoLoading');
+      
+      // إظهار رسالة التحميل
+      loadingMsg.style.display = 'block';
+      
+      // إعداد حدث لبدء التشغيل
+      video1.oncanplay = function() {
+        loadingMsg.style.display = 'none';
+        
+        // خفض صوت المؤثرات أثناء تشغيل الفيديو
+        isVideoPlaying = true;
+        setSoundEffectsVolume(0.2);
+        
+        // تشغيل الفيديو المحلي
+        const playPromise = video1.play();
+        
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            nextScene(1);
+          }).catch(e => {
+            console.log("Auto-play prevented:", e);
+            loadingMsg.style.display = 'none';
+            nextScene(1);
+            // إظهار زر التشغيل يدويًا
+            video1.controls = true;
+          });
+        }
+      };
+      
+      // إعادة ضبط الصوت عند توقف الفيديو
+      video1.onpause = function() {
+        isVideoPlaying = false;
+        setSoundEffectsVolume(0.6);
+      };
+      
+      // إعادة ضبط الصوت عند انتهاء الفيديو
+      video1.onended = function() {
+        isVideoPlaying = false;
+        setSoundEffectsVolume(0.6);
+      };
+      
+      // تحميل الفيديو
+      video1.load();
+    }
+
+    // دالة لتحميل الفيديو النهائي
+    function loadFinalVideo() {
+      const video2 = document.getElementById('video2');
+      const loadingMsg = document.getElementById('videoLoading');
+      
+      // إظهار رسالة التحميل
+      loadingMsg.style.display = 'block';
+      
+      // إعداد حدث لبدء التشغيل
+      video2.oncanplay = function() {
+        loadingMsg.style.display = 'none';
+        
+        // خفض صوت المؤثرات أثناء تشغيل الفيديو
+        isVideoPlaying = true;
+        setSoundEffectsVolume(0.2);
+        
+        // تشغيل الفيديو المحلي
+        const playPromise = video2.play();
+        
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            nextScene(9);
+            
+            // عند انتهاء الفيديو النهائي، إظهار زر الإغلاق
+            video2.onended = function() {
+              isVideoPlaying = false;
+              setSoundEffectsVolume(0.6);
+              document.getElementById('closeBtn').style.display = 'block';
+            };
+          }).catch(e => {
+            console.log("Auto-play prevented:", e);
+            loadingMsg.style.display = 'none';
+            nextScene(9);
+            document.getElementById('closeBtn').style.display = 'block';
+            // إظهار زر التشغيل يدويًا
+            video2.controls = true;
+          });
+        }
+      };
+      
+      // إعادة ضبط الصوت عند توقف الفيديو
+      video2.onpause = function() {
+        isVideoPlaying = false;
+        setSoundEffectsVolume(0.6);
+      };
+      
+      // تحميل الفيديو
+      video2.load();
+    }
+
+    function nextScene(n) {
+      // تشغيل صوت الباب عند الانتقال
+      if (n === 2 && audioEnabled) {
+        document.getElementById('door-audio').play();
+      }
+      
+      // تأثيرات رعب عند مشاهد معينة
+      if ((n === 3 || n === 5) && audioEnabled) {
+        playScaryEffect();
+      }
+      
+      document.getElementById(`scene${currentScene}`).classList.remove('active');
+      currentScene = n;
+      document.getElementById(`scene${currentScene}`).classList.add('active');
+    }
+
+    function checkAnswer(riddle, answer) {
+      if (riddle === 1 && answer === 'حقيقة') {
+        document.getElementById('riddle1').innerHTML = `
+          <p class="blood-text glowing-text">من يحرس البوابة؟</p>
+          <div class="riddle-options">
+            <div onclick="checkAnswer(2, 'صمت')">صمت</div>
+            <div onclick="checkAnswer(2, 'لعنة')">لعنة</div>
+            <div onclick="checkAnswer(2, 'نور')">نور</div>
+          </div>`;
+        if (audioEnabled) document.getElementById('success-audio').play();
+      } else if (riddle === 2 && answer === 'لعنة') {
+        document.getElementById('riddle1').innerHTML = `
+          <p class="blood-text glowing-text">ما الذي يجب كسره لتبدأ؟</p>
+          <div class="riddle-options">
+            <div onclick="checkAnswer(3, 'خوف')">خوف</div>
+            <div onclick="checkAnswer(3, 'ختم')">ختم</div>
+            <div onclick="checkAnswer(3, 'مرآة')">مرآة</div>
+          </div>`;
+        if (audioEnabled) document.getElementById('success-audio').play();
+      } else if (riddle === 3 && answer === 'خوف') {
+        if (audioEnabled) document.getElementById('scary-audio').play();
+        setTimeout(() => {
+          nextScene(7);
+        }, 1000);
+      } else {
+        // إجابة خاطئة - تأثير رعب
+        if (audioEnabled) {
+          document.getElementById('scream-audio').play();
+          showSkull();
+        }
+      }
+    }
+
+    // دالة جديدة لإرسال البيانات إلى Formspree
+    function submitForm(e) {
+      e.preventDefault();
+      
+      // جمع البيانات من النموذج
+      const formData = new FormData();
+      formData.append('name', document.getElementById('fullName').value);
+      formData.append('age', document.getElementById('age').value);
+      formData.append('email', document.getElementById('email').value);
+      formData.append('whatsapp', document.getElementById('whatsapp').value);
+      formData.append('reason', document.getElementById('reason').value);
+      
+      // إرسال البيانات إلى Formspree
+      fetch('https://formspree.io/f/mjkezdwe', {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      })
+      .then(response => {
+        if (response.ok) {
+          // الانتقال إلى المشهد التالي بعد الإرسال الناجح
+          if (audioEnabled) document.getElementById('success-audio').play();
+          nextScene(8);
+        } else {
+          throw new Error('فشل في إرسال البيانات');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('عذراً، حدث خطأ في إرسال البيانات. يرجى المحاولة مرة أخرى.');
+      });
+    }
+
+    function changeLang(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      
+      const trans = translations[lang];
+      
+      // تحديث النصوص في المشاهد
+      document.querySelector('#scene0 .scroll-container p').textContent = trans.scene0;
+      document.querySelector('#scene0 .action-btn').textContent = trans.next;
+      document.querySelector('#scene1 .scroll-container p').textContent = trans.scene1;
+      document.querySelector('#scene2 .scroll-container p').textContent = trans.scene2;
+      document.querySelector('#scene3 .scroll-container p').innerHTML = trans.scene3;
+      document.querySelector('#scene4 .scroll-container p').textContent = trans.scene4;
+      document.querySelector('#scene5 .scroll-container p').textContent = trans.scene5;
+      document.querySelector('#scene5 .action-btn').textContent = trans.scene6;
+      document.querySelector('#scene8 .scroll-container p').textContent = trans.scene8;
+      document.querySelector('#scene8 .action-btn').textContent = trans.next;
+      
+      // تحديث زر الإغلاق
+      document.getElementById('closeBtn').textContent = trans.closeBtn;
+      
+      // تحديث النموذج
+      const form = document.querySelector('.registration-form');
+      form.querySelector('input[type="text"]').placeholder = trans.form.name;
+      form.querySelector('input[type="number"]').placeholder = trans.form.age;
+      form.querySelector('input[type="email"]').placeholder = trans.form.email;
+      form.querySelector('input[type="tel"]').placeholder = trans.form.whatsapp;
+      form.querySelector('textarea').placeholder = trans.form.reason;
+      form.querySelector('button[type="submit"]').textContent = trans.form.submit;
+      
+      // تحديث زر الصوت
+      document.getElementById('audioToggle').textContent = trans.audioToggle;
+      
+      // تحديث الألغاز إذا كانت الصفحة الحالية هي صفحة الألغاز
+      if (currentScene === 6) {
+        const riddleContainer = document.getElementById('riddle1');
+        if (riddleContainer.querySelector('p').textContent.includes('الرمال') || 
+            riddleContainer.querySelector('p').textContent.includes('sands') || 
+            riddleContainer.querySelector('p').textContent.includes('arena')) {
+          riddleContainer.innerHTML = `
+            <p class="blood-text glowing-text">${trans.riddle1}</p>
+            <div class="riddle-options">
+              <div onclick="checkAnswer(1, '${trans.riddle1Options[0]}')">${trans.riddle1Options[0]}</div>
+              <div onclick="checkAnswer(1, '${trans.riddle1Options[1]}')">${trans.riddle1Options[1]}</div>
+              <div onclick="checkAnswer(1, '${trans.riddle1Options[2]}')">${trans.riddle1Options[2]}</div>
+            </div>`;
+        }
+      }
+    }
+
+    // تأثيرات الرعب
+    function playScaryEffect() {
+      const flash = document.getElementById('flash');
+      flash.style.opacity = '0.7';
+      setTimeout(() => {
+        flash.style.opacity = '0';
+      }, 200);
+      
+      document.getElementById('scary-audio').play();
+    }
+
+    function showSkull() {
+      const skull = document.getElementById('skull');
+      skull.style.animation = 'none';
+      void skull.offsetWidth; // Trigger reflow
+      skull.style.animation = 'skullFade 2s forwards';
+    }
+
+    // تفعيل/تعطيل الصوت
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const audioToggle = document.getElementById('audioToggle');
+      
+      if (audioEnabled) {
+        audioToggle.textContent = document.documentElement.lang === 'ar' ? '🔊 إيقاف الصوت' : '🔊 Disable Sound';
+        // ضبط مستوى الصوت بناءً على حالة الفيديو
+        const volume = isVideoPlaying ? 0.2 : 0.6;
+        setSoundEffectsVolume(volume);
+        
+        document.getElementById('bg-audio').play().catch(e => {
+          console.log("Auto-play prevented:", e);
+        });
+        document.getElementById('wind-audio').play().catch(e => {
+          console.log("Auto-play prevented:", e);
+        });
+      } else {
+        audioToggle.textContent = document.documentElement.lang === 'ar' ? '🔇 تشغيل الصوت' : '🔇 Enable Sound';
+        document.getElementById('bg-audio').pause();
+        document.getElementById('wind-audio').pause();
+      }
+    }
+    
+    // إغلاق الصفحة
+    function closePage() {
+      window.close();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // إنشاء المؤثرات البصرية الخفيفة
+      createLightEffects();
+      
+      // إعداد مستوى الصوت الافتراضي
+      setSoundEffectsVolume(0.6);
+      
+      // إعداد زر الصوت
+      document.getElementById('audioToggle').addEventListener('click', toggleAudio);
+      
+      // إعداد النموذج
+      document.getElementById('registrationForm').addEventListener('submit', submitForm);
+      
+      // إعداد زر الإغلاق
+      document.getElementById('closeBtn').addEventListener('click', closePage);
+      
+      // تفعيل الصوت عند النقر الأول على الصفحة
+      document.body.addEventListener('click', function firstClick() {
+        if (!audioEnabled) {
+          toggleAudio();
+        }
+        document.body.removeEventListener('click', firstClick);
+      });
+      
+      // إعداد حدث انتهاء الفيديو الأول
+      const video1 = document.getElementById('video1');
+      video1.addEventListener('ended', function() {
+        document.querySelector('#scene1 .scroll-container').style.display = 'flex';
+      });
+      
+      // إعداد حدث انتهاء الفيديو النهائي
+      const video2 = document.getElementById('video2');
+      video2.addEventListener('ended', function() {
+        document.getElementById('closeBtn').style.display = 'block';
+      });
+    });
+  </script>
+</body>
+</html>
